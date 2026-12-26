@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starry Sky ✨</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #172044 0%, #080d20 55%, #02040d 100%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.sky {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+h1 {
+  position: absolute;
+  top: 10%;
+  width: 100%;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  position: absolute;
+  top: 19%;
+  width: 100%;
+  text-align: center;
+  color: #b9c4e8;
+  font-size: 14px;
+}
+
+.star {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 10px 3px #b9d9ff;
+  cursor: pointer;
+  animation: twinkle 2s infinite alternate;
+  border: none;
+}
+
+.star:hover {
+  transform: scale(1.8);
+}
+
+@keyframes twinkle {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+.message {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(2,5,20,.88);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  z-index: 5;
+}
+
+.message-content {
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  padding: 35px 25px;
+  border: 1px solid #7586bd;
+  border-radius: 20px;
+  background: #111a35;
+  box-shadow: 0 0 35px #293d70;
+}
+
+.message-content h2 {
+  color: #d8dfff;
+}
+
+.message-content p {
+  line-height: 2;
+  color: #e5e8f5;
+}
+
+.close {
+  margin-top: 20px;
+  padding: 10px 25px;
+  border: 1px solid #9baeea;
+  border-radius: 20px;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+footer {
+  position: absolute;
+  bottom: 5%;
+  width: 100%;
+  text-align: center;
+  color: #8995bb;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+  <h1>Starry Sky ✨</h1>
+  <div class="subtitle">Some stars hold stories...</div>
+
+  <div id="stars"></div>
+
+  <div class="message" id="message">
+    <div class="message-content">
+      <h2 id="starTitle"></h2>
+      <p id="starText"></p>
+      <button class="close" onclick="closeMessage()">Close ✨</button>
+    </div>
+  </div>
+
+  <footer>Made with a little magic ✨</footer>
+</div>
+
+<script>
+
+// غيري النجوم والرسائل من هنا
+const starsData = [
+  {
+    x: 20, y: 35,
+    title: "The First Star",
+    text: "Every beautiful story starts somewhere."
+  },
+  {
+    x: 70, y: 30,
+    title: "A Little Light",
+    text: "Even the smallest light can make a difference."
+  },
+  {
+    x: 45, y: 50,
+    title: "A Special Star",
+    text: "Some people make ordinary days unforgettable."
+  },
+  {
+    x: 80, y: 65,
+    title: "A Wish",
+    text: "May all your beautiful wishes find their way."
+  },
+  {
+    x: 30, y: 75,
+    title: "Always",
+    text: "Some things are worth keeping close."
+  },
+  {
+    x: 55, y: 80,
+    title: "One More Star",
+    text: "The sky is more beautiful with you in it."
+  }
+];
+
+const container = document.getElementById("stars");
+
+starsData.forEach((star) => {
+  const el = document.createElement("button");
+  el.className = "star";
+  el.style.left = star.x + "%";
+  el.style.top = star.y + "%";
+  el.setAttribute("aria-label", star.title);
+
+  el.onclick = () => {
+    document.getElementById("starTitle").textContent = star.title;
+    document.getElementById("starText").textContent = star.text;
+    document.getElementById("message").style.display = "flex";
+  };
+
+  container.appendChild(el);
+});
+
+function closeMessage() {
+  document.getElementById("message").style.display = "none";
+}
+
+document.getElementById("message").onclick = (e) => {
+  if (e.target.id === "message") closeMessage();
+};
+
+</script>
+
+</body>
+</html>
