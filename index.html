@@ -254,8 +254,7 @@ async function loadGift() {
 
   } catch (error) {
     console.error(error);
-    status.textContent =
-      "Something went wrong loading this universe. Please try again.";
+    status.textContent = "Error: " + error.message;
   }
 }
 
