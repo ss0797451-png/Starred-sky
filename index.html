@@ -7,200 +7,254 @@
 <title>Starry Sky ✨</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#050817;
+ color:white;
+ font-family:Arial,sans-serif;
+ overflow:hidden;
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  overflow: hidden;
-  background: radial-gradient(ellipse at bottom, #172044 0%, #080d20 55%, #02040d 100%);
-  color: white;
-  font-family: Arial, sans-serif;
+.sky{
+ height:100vh;
+ width:100%;
+ position:relative;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 110%,#283c69 0%,transparent 55%),
+ linear-gradient(180deg,#02040e,#101a39 75%,#090d20);
 }
 
-.sky {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
+header{
+ position:absolute;
+ top:12%;
+ width:100%;
+ text-align:center;
+ z-index:2;
 }
 
-h1 {
-  position: absolute;
-  top: 10%;
-  width: 100%;
-  text-align: center;
-  font-size: 32px;
-  font-weight: 300;
-  letter-spacing: 3px;
+h1{
+ font-size:38px;
+ font-weight:300;
+ letter-spacing:4px;
+ text-shadow:0 0 20px #a8caff;
+ margin:0 0 15px;
 }
 
-.subtitle {
-  position: absolute;
-  top: 19%;
-  width: 100%;
-  text-align: center;
-  color: #b9c4e8;
-  font-size: 14px;
+.subtitle{
+ color:#c0c9e7;
+ font-size:14px;
+ letter-spacing:1px;
 }
 
-.star {
-  position: absolute;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: white;
-  box-shadow: 0 0 10px 3px #b9d9ff;
-  cursor: pointer;
-  animation: twinkle 2s infinite alternate;
-  border: none;
+#stars{
+ position:absolute;
+ inset:0;
 }
 
-.star:hover {
-  transform: scale(1.8);
+.star{
+ position:absolute;
+ width:10px;
+ height:10px;
+ border:0;
+ border-radius:50%;
+ background:#fff;
+ padding:0;
+ cursor:pointer;
+ box-shadow:0 0 10px 3px #c5ddff;
+ animation:shine 2s infinite alternate;
 }
 
-@keyframes twinkle {
-  from { opacity: .4; }
-  to { opacity: 1; }
+.star.big{
+ width:14px;
+ height:14px;
+ box-shadow:0 0 18px 5px #a9caff;
 }
 
-.message {
-  display: none;
-  position: absolute;
-  inset: 0;
-  background: rgba(2,5,20,.88);
-  align-items: center;
-  justify-content: center;
-  padding: 25px;
-  z-index: 5;
+@keyframes shine{
+ from{opacity:.35;transform:scale(.75)}
+ to{opacity:1;transform:scale(1.25)}
 }
 
-.message-content {
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-  padding: 35px 25px;
-  border: 1px solid #7586bd;
-  border-radius: 20px;
-  background: #111a35;
-  box-shadow: 0 0 35px #293d70;
+.shooting{
+ position:absolute;
+ width:100px;
+ height:1px;
+ background:linear-gradient(90deg,white,transparent);
+ transform:rotate(-35deg);
+ animation:shoot 4s linear infinite;
+ opacity:0;
 }
 
-.message-content h2 {
-  color: #d8dfff;
+@keyframes shoot{
+ 0%{transform:translate(0,0) rotate(-35deg);opacity:0}
+ 10%{opacity:1}
+ 40%{transform:translate(-300px,200px) rotate(-35deg);opacity:0}
+ 100%{opacity:0}
 }
 
-.message-content p {
-  line-height: 2;
-  color: #e5e8f5;
+footer{
+ position:absolute;
+ bottom:5%;
+ width:100%;
+ text-align:center;
+ color:#8998c4;
+ font-size:12px;
 }
 
-.close {
-  margin-top: 20px;
-  padding: 10px 25px;
-  border: 1px solid #9baeea;
-  border-radius: 20px;
-  background: transparent;
-  color: white;
-  cursor: pointer;
+.modal{
+ display:none;
+ position:absolute;
+ inset:0;
+ z-index:5;
+ background:#020510df;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
 }
 
-footer {
-  position: absolute;
-  bottom: 5%;
-  width: 100%;
-  text-align: center;
-  color: #8995bb;
-  font-size: 12px;
+.modal-content{
+ max-width:380px;
+ width:100%;
+ background:linear-gradient(145deg,#1b294c,#0c132c);
+ border:1px solid #91a9e4;
+ border-radius:22px;
+ padding:35px 25px;
+ text-align:center;
+ box-shadow:0 0 40px #536da755;
+ animation:appear .4s ease;
 }
+
+@keyframes appear{
+ from{opacity:0;transform:scale(.85)}
+ to{opacity:1;transform:scale(1)}
+}
+
+.modal h2{color:#dbe7ff}
+.modal p{line-height:2;color:#e0e5f5}
+
+button.close{
+ border:1px solid #a8c6ff;
+ background:transparent;
+ color:white;
+ padding:10px 25px;
+ border-radius:25px;
+ margin-top:15px;
+ cursor:pointer;
+}
+
 </style>
 </head>
 
 <body>
-
 <div class="sky">
-  <h1>Starry Sky ✨</h1>
-  <div class="subtitle">Some stars hold stories...</div>
 
-  <div id="stars"></div>
+<header>
+ <h1>Starry Sky ✨</h1>
+ <div class="subtitle">A little universe made just for you</div>
+</header>
 
-  <div class="message" id="message">
-    <div class="message-content">
-      <h2 id="starTitle"></h2>
-      <p id="starText"></p>
-      <button class="close" onclick="closeMessage()">Close ✨</button>
-    </div>
-  </div>
+<div id="stars"></div>
 
-  <footer>Made with a little magic ✨</footer>
+<div class="shooting" style="top:35%;right:10%"></div>
+<div class="shooting" style="top:60%;right:70%;animation-delay:2s"></div>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <h2 id="title"></h2>
+  <p id="message"></p>
+  <button class="close" onclick="closeModal()">Close ✨</button>
+ </div>
+</div>
+
+<footer>Some stars hold stories... ✨</footer>
 </div>
 
 <script>
 
-// غيري النجوم والرسائل من هنا
-const starsData = [
+// كل شخص ممكن يكون له مجموعة نجوم ورسائل مختلفة
+const settings = {
+ name: "Starry Sky",
+ subtitle: "A little universe made just for you",
+ footer: "Some stars hold stories... ✨",
+
+ stars: [
   {
-    x: 20, y: 35,
-    title: "The First Star",
-    text: "Every beautiful story starts somewhere."
+   x:20,y:35,big:true,
+   title:"The First Star",
+   message:"Every beautiful story starts somewhere."
   },
   {
-    x: 70, y: 30,
-    title: "A Little Light",
-    text: "Even the smallest light can make a difference."
+   x:70,y:30,
+   title:"A Little Light",
+   message:"Even the smallest light can make a difference."
   },
   {
-    x: 45, y: 50,
-    title: "A Special Star",
-    text: "Some people make ordinary days unforgettable."
+   x:45,y:48,big:true,
+   title:"A Special Star",
+   message:"Some people make ordinary days unforgettable."
   },
   {
-    x: 80, y: 65,
-    title: "A Wish",
-    text: "May all your beautiful wishes find their way."
+   x:80,y:65,
+   title:"A Wish",
+   message:"May all your beautiful wishes find their way."
   },
   {
-    x: 30, y: 75,
-    title: "Always",
-    text: "Some things are worth keeping close."
+   x:30,y:75,
+   title:"Always",
+   message:"Some things are worth keeping close."
   },
   {
-    x: 55, y: 80,
-    title: "One More Star",
-    text: "The sky is more beautiful with you in it."
+   x:55,y:82,big:true,
+   title:"One More Star",
+   message:"The sky is more beautiful with you in it."
+  },
+  {
+   x:90,y:43,
+   title:"Little Memories",
+   message:"Beautiful memories never really fade."
+  },
+  {
+   x:12,y:58,
+   title:"For You",
+   message:"This little universe has a star just for you."
   }
-];
-
-const container = document.getElementById("stars");
-
-starsData.forEach((star) => {
-  const el = document.createElement("button");
-  el.className = "star";
-  el.style.left = star.x + "%";
-  el.style.top = star.y + "%";
-  el.setAttribute("aria-label", star.title);
-
-  el.onclick = () => {
-    document.getElementById("starTitle").textContent = star.title;
-    document.getElementById("starText").textContent = star.text;
-    document.getElementById("message").style.display = "flex";
-  };
-
-  container.appendChild(el);
-});
-
-function closeMessage() {
-  document.getElementById("message").style.display = "none";
-}
-
-document.getElementById("message").onclick = (e) => {
-  if (e.target.id === "message") closeMessage();
+ ]
 };
 
-</script>
+document.querySelector("h1").textContent=settings.name+" ✨";
+document.querySelector(".subtitle").textContent=settings.subtitle;
+document.querySelector("footer").textContent=settings.footer;
 
+const container=document.getElementById("stars");
+
+settings.stars.forEach((s,i)=>{
+ const star=document.createElement("button");
+ star.className="star"+(s.big?" big":"");
+ star.style.left=s.x+"%";
+ star.style.top=s.y+"%";
+ star.style.animationDelay=(i*.35)+"s";
+ star.setAttribute("aria-label",s.title);
+
+ star.onclick=()=>{
+  document.getElementById("title").textContent=s.title;
+  document.getElementById("message").textContent=s.message;
+  document.getElementById("modal").style.display="flex";
+ };
+
+ container.appendChild(star);
+});
+
+function closeModal(){
+ document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("modal").addEventListener("click",e=>{
+ if(e.target.id==="modal")closeModal();
+});
+
+</script>
 </body>
 </html>
